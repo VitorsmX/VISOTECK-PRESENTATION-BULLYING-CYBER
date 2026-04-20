@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050814;
+  --foreground: #f6f7fb;
+  --muted: #92a0bf;
+  --panel: rgba(10, 16, 34, 0.72);
+  --panel-strong: rgba(16, 24, 48, 0.92);
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #ff5d73;
+  --accent-strong: #ff8b57;
+  --accent-cool: #74e7ff;
+  --shadow-strong: 0 32px 100px rgba(1, 4, 15, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-cool: var(--accent-cool);
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-bebas-neue);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 93, 115, 0.2), transparent 32%),
+    radial-gradient(circle at 85% 10%, rgba(116, 231, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 50% 80%, rgba(255, 139, 87, 0.12), transparent 35%),
+    linear-gradient(180deg, #050814 0%, #060a18 45%, #02040b 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background: rgba(255, 93, 115, 0.28);
+  color: #fff8f2;
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+.display-title {
+  font-family: var(--font-bebas-neue), sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(246, 247, 251, 0.55);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 93, 115, 0.9), rgba(116, 231, 255, 0.25));
+}
+
+.glass-panel {
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)),
+    var(--panel);
+  box-shadow: var(--shadow-strong);
+  backdrop-filter: blur(26px);
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.primary-button {
+  color: #08131a;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  box-shadow: 0 18px 40px rgba(255, 93, 115, 0.25);
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 48px rgba(255, 93, 115, 0.3);
+}
+
+.secondary-button {
+  color: rgba(246, 247, 251, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.secondary-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.presentation-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, transparent 0%, black 14%, black 86%, transparent 100%);
+}
+
+.scan-lines {
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.055) 50%,
+    transparent 100%
+  );
+  background-size: 100% 6px;
+  opacity: 0.08;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+.float-delay {
+  animation: float 10s ease-in-out infinite 1.2s;
+}
+
+.pulse-soft {
+  animation: pulse-soft 3.6s ease-in-out infinite;
+}
+
+.blink-caret {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 93, 115, 0.22);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 18px rgba(255, 93, 115, 0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
